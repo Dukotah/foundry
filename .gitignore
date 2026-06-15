@@ -1,0 +1,24 @@
+# build output
+/bin/
+/dist/
+foundry
+foundry.exe
+
+# local data (never commit the user's business data)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# env / secrets
+.env
+*.local
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# internal build notes (not for the public repo)
+BUILD-NOTES.md
+.gstack/

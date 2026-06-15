@@ -1,0 +1,37 @@
+{{define "base"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · foundry</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/vendor/htmx.min.js" defer></script>
+</head>
+<body>
+{{if eq .Active "auth"}}
+  <main class="auth-shell">
+    {{if .Flash}}<div class="flash flash-error">{{.Flash}}</div>{{end}}
+    {{template "content" .}}
+  </main>
+{{else}}
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">▰</span> foundry</div>
+      <nav>
+        <a href="/" class="{{if eq .Active "home"}}active{{end}}">Dashboard</a>
+        <a href="/crm" class="{{if eq .Active "crm"}}active{{end}}">CRM</a>
+        <a href="/analytics" class="{{if eq .Active "analytics"}}active{{end}}">Analytics</a>
+      </nav>
+      <form method="post" action="/logout" class="sidebar-foot">
+        <button class="btn-link" type="submit">Sign out</button>
+      </form>
+    </aside>
+    <main class="content">
+      <header class="page-head"><h1>{{.Title}}</h1></header>
+      {{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+      {{template "content" .}}
+    </main>
+  </div>
+{{end}}
+</body>
+</html>{{end}}

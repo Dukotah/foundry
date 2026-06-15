@@ -1,0 +1,72 @@
+{{define "content"}}
+{{$d := .Data}}
+{{$c := $d.Contact}}
+<div class="row-actions">
+  <a class="btn" href="/crm">← All contacts</a>
+  <a class="btn" href="/crm/board">Board →</a>
+  <span class="badge badge-{{$c.Stage}}">{{stagelabel $c.Stage}}</span>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h2>Details</h2>
+    <form method="post" action="/crm/{{$c.ID}}" class="form-grid">
+      <label>Name
+        <input type="text" name="name" value="{{$c.Name}}" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" value="{{$c.Email}}">
+      </label>
+      <label>Company
+        <input type="text" name="company" value="{{$c.Company}}">
+      </label>
+      <label>Phone
+        <input type="text" name="phone" value="{{$c.Phone}}">
+      </label>
+      <label>Stage
+        <select name="stage">
+          {{range $d.Stages}}
+          <option value="{{.}}" {{if eq . $c.Stage}}selected{{end}}>{{stagelabel .}}</option>
+          {{end}}
+        </select>
+      </label>
+      <label>Value ($)
+        <input type="text" name="value" value="{{$d.ValueDollars}}" placeholder="0.00" inputmode="decimal">
+      </label>
+      <div class="full row-actions">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+    <div class="row-actions">
+      <form method="post" action="/crm/{{$c.ID}}/delete"
+            onsubmit="return confirm('Delete this contact? This cannot be undone.');">
+        <button type="submit" class="btn btn-danger btn-sm">Delete contact</button>
+      </form>
+    </div>
+    <p class="muted">Added {{timeago $c.CreatedAt}} · updated {{timeago $c.UpdatedAt}}</p>
+  </div>
+
+  <div class="card">
+    <h2>Notes</h2>
+    <form hx-post="/crm/{{$c.ID}}/notes" hx-target="#crm-notes" hx-swap="afterbegin"
+          hx-on::after-request="if(event.detail.successful) this.reset()" class="form-grid">
+      <label class="full">Add a note
+        <textarea name="body" rows="2" placeholder="Logged a call, sent a proposal…"></textarea>
+      </label>
+      <div class="full row-actions">
+        <button type="submit" class="btn btn-primary btn-sm">Add note</button>
+      </div>
+    </form>
+
+    {{if not $d.Notes}}<p class="muted empty">No notes yet.</p>{{end}}
+    <div id="crm-notes">
+      {{range $d.Notes}}
+      <div class="card crm-note">
+        <div class="muted">{{timeago .CreatedAt}}</div>
+        <div>{{.Body}}</div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+{{end}}

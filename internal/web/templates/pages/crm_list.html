@@ -1,0 +1,41 @@
+{{define "content"}}
+{{$d := .Data}}
+<div class="row-actions">
+  <a class="btn btn-primary" href="/crm/new">+ Add contact</a>
+  <a class="btn" href="/crm/board">Board →</a>
+</div>
+
+{{if $d.Contacts}}
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Company</th>
+        <th>Email</th>
+        <th>Stage</th>
+        <th class="num">Value</th>
+        <th class="num">Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range $d.Contacts}}
+      <tr>
+        <td><a class="btn-link" href="/crm/{{.ID}}">{{.Name}}</a></td>
+        <td class="muted">{{.Company}}</td>
+        <td class="muted">{{.Email}}</td>
+        <td><span class="badge badge-{{.Stage}}">{{stagelabel .Stage}}</span></td>
+        <td class="num">{{money .ValueCents}}</td>
+        <td class="num muted">{{timeago .UpdatedAt}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<div class="card empty">
+  <p>No contacts yet.</p>
+  <a class="btn btn-primary" href="/crm/new">Add your first contact</a>
+</div>
+{{end}}
+{{end}}

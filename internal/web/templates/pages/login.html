@@ -1,0 +1,12 @@
+{{define "content"}}
+<div class="auth-card">
+  <div class="brand brand-lg"><span class="brand-mark">▰</span> foundry</div>
+  <p class="muted">Sign in to your workspace.</p>
+  <form method="post" action="/login">
+    <label>Password
+      <input type="password" name="password" autofocus required autocomplete="current-password">
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+  </form>
+</div>
+{{end}}

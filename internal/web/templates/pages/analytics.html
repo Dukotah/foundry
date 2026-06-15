@@ -1,0 +1,132 @@
+{{define "content"}}
+{{$d := .Data}}
+
+{{if not $d.Sites}}
+  <div class="card empty">
+    <h2>No sites yet</h2>
+    <p class="muted">Add a site to get a cookieless tracking snippet. No cookies, no
+    personal data stored — just unique visitors and pageviews.</p>
+  </div>
+
+  <div class="card">
+    <h2>Add a site</h2>
+    <form method="post" action="/analytics/sites" class="form-grid">
+      <label>Name
+        <input type="text" name="name" placeholder="My website" required>
+      </label>
+      <label>Domain
+        <input type="text" name="domain" placeholder="example.com">
+      </label>
+      <div class="full row-actions">
+        <button class="btn btn-primary" type="submit">Add site</button>
+      </div>
+    </form>
+  </div>
+
+{{else}}
+
+  <div class="card">
+    <form method="get" action="/analytics" class="row-actions">
+      <label>Site
+        <select name="site" onchange="this.form.submit()">
+          {{range $d.Sites}}
+            <option value="{{.PublicKey}}"{{if and $d.Selected (eq .ID $d.Selected.ID)}} selected{{end}}>{{.Name}}{{if .Domain}} ({{.Domain}}){{end}}</option>
+          {{end}}
+        </select>
+      </label>
+      <noscript><button class="btn btn-sm" type="submit">View</button></noscript>
+    </form>
+  </div>
+
+  {{with $d.Selected}}
+  <div class="cards">
+    <div class="card stat">
+      <div class="stat-num">{{$d.Uniques}}</div>
+      <div class="stat-label">Unique visitors · last {{$d.WindowDays}}d</div>
+    </div>
+    <div class="card stat">
+      <div class="stat-num">{{$d.Pageviews}}</div>
+      <div class="stat-label">Pageviews · last {{$d.WindowDays}}d</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pageviews per day</h2>
+    {{if $d.Pageviews}}
+      <table class="table">
+        <tbody>
+          {{range $d.Series}}
+          <tr>
+            <td class="muted">{{.Day}}</td>
+            <td>
+              <div style="background:#2563eb;height:10px;border-radius:3px;width:{{.WidthPct}}%;min-width:2px"></div>
+            </td>
+            <td class="num">{{.Pageviews}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{else}}
+      <p class="empty muted">No pageviews recorded yet. Install the snippet below to start collecting data.</p>
+    {{end}}
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Top pages</h2>
+      {{if $d.TopPages}}
+        <table class="table">
+          <thead><tr><th>Path</th><th class="num">Views</th></tr></thead>
+          <tbody>
+            {{range $d.TopPages}}
+            <tr><td>{{.Label}}</td><td class="num">{{.Count}}</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      {{else}}
+        <p class="empty muted">No data yet.</p>
+      {{end}}
+    </div>
+
+    <div class="card">
+      <h2>Top referrers</h2>
+      {{if $d.TopReferrers}}
+        <table class="table">
+          <thead><tr><th>Source</th><th class="num">Views</th></tr></thead>
+          <tbody>
+            {{range $d.TopReferrers}}
+            <tr><td>{{.Label}}</td><td class="num">{{.Count}}</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      {{else}}
+        <p class="empty muted">No data yet.</p>
+      {{end}}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Install snippet</h2>
+    <p class="muted">Paste this just before <code>&lt;/body&gt;</code> on {{.Name}}. It is cookieless and respects visitor privacy.</p>
+    <pre class="snippet">&lt;script defer src="{{$d.Snippet}}"&gt;&lt;/script&gt;</pre>
+    <p class="muted">Public key: <code>{{.PublicKey}}</code></p>
+  </div>
+  {{end}}
+
+  <div class="card">
+    <h2>Add another site</h2>
+    <form method="post" action="/analytics/sites" class="form-grid">
+      <label>Name
+        <input type="text" name="name" placeholder="My website" required>
+      </label>
+      <label>Domain
+        <input type="text" name="domain" placeholder="example.com">
+      </label>
+      <div class="full row-actions">
+        <button class="btn btn-primary" type="submit">Add site</button>
+      </div>
+    </form>
+  </div>
+
+{{end}}
+{{end}}

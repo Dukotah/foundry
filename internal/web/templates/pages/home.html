@@ -1,0 +1,33 @@
+{{define "content"}}
+{{$d := .Data}}
+<div class="cards">
+  <div class="card stat">
+    <div class="stat-num">{{$d.Total}}</div>
+    <div class="stat-label">Contacts</div>
+  </div>
+  <div class="card stat">
+    <div class="stat-num">{{money $d.OpenValue}}</div>
+    <div class="stat-label">Open pipeline value</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Pipeline</h2>
+  <table class="table">
+    <thead><tr><th>Stage</th><th class="num">Contacts</th><th class="num">Value</th></tr></thead>
+    <tbody>
+      {{range $d.Stages}}
+      <tr>
+        <td><span class="badge badge-{{.Stage}}">{{stagelabel .Stage}}</span></td>
+        <td class="num">{{.Count}}</td>
+        <td class="num">{{money .Value}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  <div class="row-actions">
+    <a class="btn" href="/crm">Open CRM →</a>
+    <a class="btn" href="/analytics">Open Analytics →</a>
+  </div>
+</div>
+{{end}}

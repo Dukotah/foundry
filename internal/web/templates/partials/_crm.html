@@ -1,0 +1,37 @@
+{{define "crm_board_inner"}}
+<div class="kanban">
+  {{$stages := .Stages}}
+  {{range .Columns}}
+  <div class="kanban-col">
+    <h3>
+      <span class="badge badge-{{.Stage}}">{{stagelabel .Stage}}</span>
+      <span class="muted">{{.Count}}</span>
+      <span class="num">{{money .Value}}</span>
+    </h3>
+    {{range .Contacts}}
+    <div class="kanban-card">
+      <div class="name"><a class="btn-link" href="/crm/{{.ID}}">{{.Name}}</a></div>
+      <div class="meta">{{if .Company}}{{.Company}} · {{end}}{{money .ValueCents}}</div>
+      <form hx-post="/crm/{{.ID}}/stage" hx-target="#crm-board" hx-swap="innerHTML" class="row-actions">
+        <select name="stage" onchange="this.form.requestSubmit()">
+          {{$cur := .Stage}}
+          {{range $stages}}
+          <option value="{{.}}" {{if eq . $cur}}selected{{end}}>{{stagelabel .}}</option>
+          {{end}}
+        </select>
+      </form>
+    </div>
+    {{else}}
+    <div class="muted empty">Empty</div>
+    {{end}}
+  </div>
+  {{end}}
+</div>
+{{end}}
+
+{{define "crm_note"}}
+<div class="card crm-note">
+  <div class="muted">{{timeago .CreatedAt}}</div>
+  <div>{{.Body}}</div>
+</div>
+{{end}}
