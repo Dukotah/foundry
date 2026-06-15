@@ -10,6 +10,12 @@ instead of five SaaS subscriptions that don't talk to each other.
 [![CI](https://github.com/Dukotah/foundry/actions/workflows/ci.yml/badge.svg)](https://github.com/Dukotah/foundry/actions/workflows/ci.yml)
 [![Go Report Card](https://goreportcard.com/badge/github.com/Dukotah/foundry)](https://goreportcard.com/report/github.com/Dukotah/foundry)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Go 1.26](https://img.shields.io/badge/go-1.26-00ADD8.svg)](https://go.dev)
+![Self-hosted](https://img.shields.io/badge/self--hosted-single%20binary-d9480f.svg)
+
+<br>
+
+<img src="docs/screenshots/dashboard.png" alt="foundry dashboard" width="800">
 
 </div>
 
@@ -44,6 +50,13 @@ Open <http://localhost:8080>, sign in, and you have:
 |--------|--------------|
 | **CRM** | Contacts, a drag-your-pipeline kanban (lead → won/lost), per-contact notes. |
 | **Analytics** | A one-line cookieless tracking snippet, a privacy-first dashboard: unique visitors, pageviews, top pages, referrers. |
+
+### Screenshots
+
+| Pipeline board | Cookieless analytics |
+|:---:|:---:|
+| <img src="docs/screenshots/pipeline.png" alt="Pipeline kanban" width="420"> | <img src="docs/screenshots/analytics.png" alt="Analytics dashboard" width="420"> |
+| Move deals across stages — value rolls up per column. | Visitors, pageviews, top pages & referrers. No cookies, no PII. |
 
 ## Install
 
