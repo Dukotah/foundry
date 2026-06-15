@@ -1,0 +1,4 @@
+# Normalize line endings so the repo is clean for contributors on any OS.
+* text=auto eol=lf
+*.png binary
+internal/web/static/vendor/htmx.min.js binary
